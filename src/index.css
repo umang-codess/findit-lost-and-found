@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: oklch(0.975 0.005 85);
+  --color-surface: oklch(0.995 0.002 85);
+  --color-ink: oklch(0.26 0.012 255);
+  --color-ink-soft: oklch(0.52 0.012 255);
+  --color-line: oklch(0.89 0.006 85);
+  --color-signal: oklch(0.64 0.15 50);
+
+  --color-lost: oklch(0.52 0.16 28);
+  --color-lost-soft: oklch(0.95 0.025 30);
+  --color-found: oklch(0.47 0.09 165);
+  --color-found-soft: oklch(0.95 0.03 165);
+  --color-resolved: oklch(0.5 0.01 255);
+  --color-resolved-soft: oklch(0.93 0.004 255);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-ink px-3.5 py-2 text-sm font-medium text-surface transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-soft/70 focus:border-ink focus:outline-none;
+  }
+
+  .tag {
+    @apply inline-flex w-[4.75rem] shrink-0 justify-center rounded px-2 py-0.5 font-mono text-[11px] font-medium tracking-wide uppercase;
+  }
+}
