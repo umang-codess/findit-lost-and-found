@@ -128,4 +128,4 @@ Reports with 3 or more points are shown (top 5), highest first. These are sugges
 
 ## License
 
-MIT — free to use for learning.
+MIT — free to use for learning
