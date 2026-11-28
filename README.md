@@ -22,6 +22,7 @@ saved in `localStorage`, so there is no backend to set up.
 - **Recent reports first**
 - **Empty states** for "no reports yet", "no results for these filters" and "no matches yet"
 - **Saved in localStorage** — data survives a page refresh; broken or missing data is handled safely
+- **Dark mode** with a sun/moon toggle; the selected theme is saved in the browser
 - **Responsive** layout for mobile and desktop, keyboard friendly (`Esc` closes panels)
 
 ## Tech stack
@@ -32,7 +33,7 @@ saved in `localStorage`, so there is no backend to set up.
 | Vite 7 | Dev server and production build |
 | Tailwind CSS 4 | Styling with a small custom theme |
 | HTML5 | `index.html` entry, semantic elements, native form inputs |
-| Browser localStorage | Saving reports without a backend |
+| Browser localStorage | Saving reports and theme preference without a backend |
 
 No TypeScript, no backend, no database, no UI library, no external APIs.
 
@@ -44,7 +45,7 @@ FindIt/
 │   └── favicon.svg
 ├── src/
 │   ├── components/
-│   │   ├── Header.jsx          # Logo + "Report found" / "Report lost" buttons
+│   │   ├── Header.jsx          # Logo, report buttons and dark mode toggle
 │   │   ├── StatsBar.jsx        # Dashboard numbers (calculated from reports)
 │   │   ├── Filters.jsx         # Search box, category select, status buttons
 │   │   ├── ReportList.jsx      # List of reports + empty states
@@ -60,6 +61,11 @@ FindIt/
 │   ├── main.jsx                # React entry point
 │   └── index.css               # Tailwind import, theme colours, shared classes
 ├── screenshots/
+├── docs/
+│   ├── 01-project-working.md
+│   ├── 02-react-concepts.md
+│   ├── 03-interview-questions.md
+│   └── 04-tricky-questions.md
 ├── index.html
 ├── vite.config.js
 ├── package.json
@@ -71,7 +77,7 @@ FindIt/
 You need [Node.js](https://nodejs.org/) 20 or newer.
 
 ```bash
-git clone https://github.com/umang-codess/findit-lost-and-found.git
+git clone https://github.com/<your-username>/findit-lost-and-found.git
 cd findit-lost-and-found
 npm install
 ```
@@ -128,4 +134,4 @@ Reports with 3 or more points are shown (top 5), highest first. These are sugges
 
 ## License
 
-MIT — free to use for learning
+MIT — free to use for learning.

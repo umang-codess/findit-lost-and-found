@@ -17,7 +17,7 @@ export default function Modal({ title, onClose, children }) {
 
   return (
     <div className="fixed inset-0 z-20">
-      <div className="absolute inset-0 bg-ink/40" onClick={onClose} />
+      <div className="absolute inset-0 bg-overlay/60" onClick={onClose} />
 
       <div
         role="dialog"

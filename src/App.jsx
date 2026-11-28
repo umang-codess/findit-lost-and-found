@@ -6,7 +6,7 @@ import ReportList from "./components/ReportList.jsx";
 import Modal from "./components/Modal.jsx";
 import ReportForm from "./components/ReportForm.jsx";
 import ReportDetails from "./components/ReportDetails.jsx";
-import { STORAGE_KEY } from "./constants.js";
+import { STORAGE_KEY, THEME_KEY } from "./constants.js";
 
 function loadReports() {
   try {
@@ -17,6 +17,14 @@ function loadReports() {
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
+  }
+}
+
+function loadDarkMode() {
+  try {
+    return localStorage.getItem(THEME_KEY) === "dark";
+  } catch {
+    return false;
   }
 }
 
@@ -33,10 +41,16 @@ export default function App() {
   const [status, setStatus] = useState("all");
   const [formType, setFormType] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
+  const [darkMode, setDarkMode] = useState(loadDarkMode);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
   }, [reports]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+    localStorage.setItem(THEME_KEY, darkMode ? "dark" : "light");
+  }, [darkMode]);
 
   const selectedReport = reports.find((report) => report.id === selectedId);
 
@@ -83,7 +97,11 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Header onReport={setFormType} />
+      <Header
+        onReport={setFormType}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((currentMode) => !currentMode)}
+      />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         <div className="mb-5">

@@ -1,4 +1,5 @@
 export const STORAGE_KEY = "findit-reports";
+export const THEME_KEY = "findit-theme";
 
 export const CATEGORIES = [
   "Electronics",
