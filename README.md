@@ -61,11 +61,6 @@ FindIt/
 │   ├── main.jsx                # React entry point
 │   └── index.css               # Tailwind import, theme colours, shared classes
 ├── screenshots/
-├── docs/
-│   ├── 01-project-working.md
-│   ├── 02-react-concepts.md
-│   ├── 03-interview-questions.md
-│   └── 04-tricky-questions.md
 ├── index.html
 ├── vite.config.js
 ├── package.json
